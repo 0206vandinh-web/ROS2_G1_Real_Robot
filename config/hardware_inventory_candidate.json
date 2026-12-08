@@ -1,0 +1,8 @@
+{
+  "robot": {"edition": null, "firmware": null, "mode_machine": null, "urdf": null, "hand_type": null, "sdk_permission_confirmed": false},
+  "network": {"nic": null, "host_ip": null, "robot_ip": null},
+  "lidar": {"model": null, "ip": null, "cloud_topic": null, "scan_topic": null, "frame": null, "extrinsics_validated": false, "coverage_validated": false},
+  "camera": {"model": null, "topics": null},
+  "localization": {"odom_source": null, "tf_validated": false},
+  "acceptance": {"physical_stop_tested": false, "communication_loss_tested": false, "stopping_distance_measured": false, "motion_approved": false}
+}

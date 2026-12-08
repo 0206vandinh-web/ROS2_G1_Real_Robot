@@ -1,0 +1,6 @@
+{
+  "site_validated": false,
+  "stop_radius_m": null,
+  "positive_inf_means_clear": null,
+  "notes": "LOCKED candidate. Require vendor-supervised real hardware review, a base_link-centered full-circle scan, verified no-return semantics, body swept envelope and measured stopping margin before any motion. Not a safety-rated system."
+}
