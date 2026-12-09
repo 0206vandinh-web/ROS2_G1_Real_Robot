@@ -1,0 +1,14 @@
+{
+  "api_version":"1.0.0", "status":"PROPOSED_NOT_IMPLEMENTED_IN_A",
+  "owner":"B", "caller":"C backend", "authentication":"Service Bearer credentials; production TLS required",
+  "endpoints":[
+    {"method":"GET","path":"/health","purpose":"B health"},
+    {"method":"POST","path":"/v1/intents/parse","request":{"request_id":"string","text":"string"},"response_schema":"intent_schema.candidate.json"},
+    {"method":"POST","path":"/v1/speech/tasks","request":{"request_id":"string","text":"string","language":"zh-CN"},"response":{"speech_task_id":"string","state":"accepted"}},
+    {"method":"GET","path":"/v1/speech/tasks/{speech_task_id}","purpose":"Poll playback completion, not just synthesis"},
+    {"method":"POST","path":"/v1/speech/tasks/{speech_task_id}/cancel","purpose":"Cancel playback and report outcome"},
+    {"method":"POST","path":"/v1/qa","request":{"request_id":"string","question":"string"},"response":{"answer":"string","sources":[],"knowledge_version":"string"}},
+    {"method":"WS","path":"/v1/events","purpose":"B speech/vision/intent events with event_id, UTC timestamp, confidence and source"}
+  ],
+  "note":"B/C must agree on complete OpenAPI and tests before declaring compatibility. No direct motion calls."
+}

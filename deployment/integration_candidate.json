@@ -1,0 +1,12 @@
+{
+  "validated": false,
+  "api_port":8765,
+  "listen":"127.0.0.1",
+  "workers":1,
+  "default_mode":"mock",
+  "ros_offline_domain":89,
+  "ros_real_mode":"read-only telemetry only",
+  "architectures":{"x86_64":"developer candidate","aarch64":"requires target OS/ROS/SDK/Python wheel and resource verification"},
+  "real_backend_enabled":false,
+  "note":"Do not deploy as an auto-start physical motion service. C local workflow runtime and B AI processes need separate validation. No full system backup required."
+}

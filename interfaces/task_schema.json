@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "Action": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "enum": [
+            "wave",
+            "greet"
+          ],
+          "title": "Action Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_id"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Navigate": {
+      "additionalProperties": false,
+      "properties": {
+        "map_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Map Id",
+          "type": "string"
+        },
+        "map_version": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Map Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        }
+      },
+      "required": [
+        "map_id",
+        "map_version",
+        "pose"
+      ],
+      "title": "Navigate",
+      "type": "object"
+    },
+    "Patrol": {
+      "additionalProperties": false,
+      "properties": {
+        "map_id": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Map Id",
+          "type": "string"
+        },
+        "map_version": {
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "title": "Map Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "const": "map",
+          "default": "map",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "poses": {
+          "items": {
+            "$ref": "#/$defs/Pose"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Poses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "map_id",
+        "map_version",
+        "poses"
+      ],
+      "title": "Patrol",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw": {
+          "title": "Yaw",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "yaw"
+      ],
+      "title": "Pose",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "session_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "lease_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Lease Id",
+      "type": "string"
+    },
+    "api_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Api Version",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "navigate",
+        "patrol",
+        "action"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "timeout_s": {
+      "default": 30.0,
+      "maximum": 300,
+      "minimum": 1,
+      "title": "Timeout S",
+      "type": "number"
+    },
+    "payload": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Navigate"
+        },
+        {
+          "$ref": "#/$defs/Patrol"
+        },
+        {
+          "$ref": "#/$defs/Action"
+        }
+      ],
+      "title": "Payload"
+    }
+  },
+  "required": [
+    "session_id",
+    "lease_id",
+    "task_id",
+    "task_type",
+    "payload"
+  ],
+  "title": "TaskRequest",
+  "type": "object"
+}

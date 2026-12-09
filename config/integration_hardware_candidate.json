@@ -1,0 +1,14 @@
+{
+  "site_validated": false,
+  "mode": "real-readonly",
+  "robot_ip": null,
+  "network_interface": null,
+  "lowstate_topic": null,
+  "camera_image_topic": null,
+  "imu_topic": null,
+  "battery_source": null,
+  "audio_input": null,
+  "audio_output": null,
+  "validated_action_ids": [],
+  "note": "Inventory only. This file cannot enable real motion; confirm actual hardware and SDK permissions. Use ros_status.py flags for approved topics."
+}

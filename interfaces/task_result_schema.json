@@ -1,0 +1,84 @@
+{
+  "properties": {
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "navigate",
+        "patrol",
+        "action"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "owner": {
+      "title": "Owner",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "running",
+        "paused",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "progress": {
+      "title": "Progress",
+      "type": "number"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reason"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "title": "Updated At",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "simulated": {
+      "const": true,
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "physical_stop_confirmed": {
+      "const": false,
+      "title": "Physical Stop Confirmed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "task_id",
+    "task_type",
+    "owner",
+    "state",
+    "progress",
+    "reason",
+    "created_at",
+    "updated_at",
+    "session_id",
+    "simulated",
+    "physical_stop_confirmed"
+  ],
+  "title": "TaskView",
+  "type": "object"
+}

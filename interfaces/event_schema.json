@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "StatusView": {
+      "properties": {
+        "api_version": {
+          "title": "Api Version",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "mock",
+            "offline",
+            "real-readonly"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "simulated": {
+          "title": "Simulated",
+          "type": "boolean"
+        },
+        "online": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Online"
+        },
+        "navigation_backend": {
+          "title": "Navigation Backend",
+          "type": "string"
+        },
+        "battery_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Battery Percent"
+        },
+        "pose": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pose"
+        },
+        "pose_frame_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pose Frame Id"
+        },
+        "map_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Map Id"
+        },
+        "map_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Map Version"
+        },
+        "mapping": {
+          "title": "Mapping",
+          "type": "boolean"
+        },
+        "active_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active Task Id"
+        },
+        "lease_owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lease Owner"
+        },
+        "software_lock": {
+          "title": "Software Lock",
+          "type": "boolean"
+        },
+        "physical_motion_authorized": {
+          "const": false,
+          "title": "Physical Motion Authorized",
+          "type": "boolean"
+        },
+        "physical_stop_confirmed": {
+          "const": false,
+          "title": "Physical Stop Confirmed",
+          "type": "boolean"
+        },
+        "fault": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fault"
+        },
+        "sensors": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Sensors",
+          "type": "object"
+        },
+        "telemetry": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Telemetry"
+        }
+      },
+      "required": [
+        "api_version",
+        "session_id",
+        "timestamp",
+        "revision",
+        "mode",
+        "simulated",
+        "online",
+        "navigation_backend",
+        "battery_percent",
+        "pose",
+        "pose_frame_id",
+        "map_id",
+        "map_version",
+        "mapping",
+        "active_task_id",
+        "lease_owner",
+        "software_lock",
+        "physical_motion_authorized",
+        "physical_stop_confirmed",
+        "fault",
+        "sensors",
+        "telemetry"
+      ],
+      "title": "StatusView",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "event_type": {
+      "const": "robot.status",
+      "title": "Event Type",
+      "type": "string"
+    },
+    "api_version": {
+      "const": "1.0.0",
+      "title": "Api Version",
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/StatusView"
+    }
+  },
+  "required": [
+    "event_type",
+    "api_version",
+    "data"
+  ],
+  "title": "EventView",
+  "type": "object"
+}

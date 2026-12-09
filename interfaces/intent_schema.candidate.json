@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B to C intent event candidate v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api_version","event_id","timestamp","intent","confidence"],
+  "properties": {
+    "api_version": {"const":"1.0.0"},
+    "event_id": {"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},
+    "timestamp": {"type":"string","format":"date-time"},
+    "intent": {"enum":["navigate","start_tour","pause_tour","resume_tour","end_tour","request_stop","speak","question","action","unknown"]},
+    "point_id": {"type":["string","null"],"maxLength":64},
+    "action_id": {"enum":["wave","greet",null]},
+    "text": {"type":["string","null"],"maxLength":4096},
+    "confidence": {"type":"number","minimum":0,"maximum":1}
+  },
+  "allOf":[
+    {"if":{"properties":{"intent":{"const":"navigate"}}},"then":{"required":["point_id"],"properties":{"point_id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"}}}},
+    {"if":{"properties":{"intent":{"const":"action"}}},"then":{"required":["action_id"],"properties":{"action_id":{"enum":["wave","greet"]}}}}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "http_errors": {
+    "400": [
+      "INVALID_MODE"
+    ],
+    "401": [
+      "UNAUTHORIZED"
+    ],
+    "403": [
+      "NO_LEASE",
+      "FORBIDDEN"
+    ],
+    "404": [
+      "NOT_FOUND"
+    ],
+    "409": [
+      "BUSY",
+      "ID_CONFLICT",
+      "STALE_SESSION",
+      "MAP_MISMATCH",
+      "INVALID_STATE"
+    ],
+    "422": [
+      "INVALID_REQUEST",
+      "INVALID_TARGET",
+      "INVALID_ACTION"
+    ],
+    "423": [
+      "NOT_READY",
+      "REAL_LOCKED",
+      "INVALID_MODE"
+    ],
+    "503": [
+      "CAPACITY",
+      "BACKEND_UNAVAILABLE"
+    ]
+  },
+  "task_failure_reasons": [
+    "LEASE_EXPIRED",
+    "LEASE_RELEASED",
+    "TASK_TIMEOUT",
+    "STOP_REQUESTED",
+    "DISCONNECT",
+    "OBSTACLE",
+    "CANCEL_REQUESTED",
+    "CANCEL_UNCERTAIN",
+    "NAV_FAILED",
+    "BACKEND_FAILURE",
+    "SERVER_SHUTDOWN"
+  ]
+}
