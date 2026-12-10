@@ -1,0 +1,1 @@
+参考你上传的 Gazebo Navigation: walk_patch/check_sync.py、walk_patch/start_patrol_checked.sh、tools/visual_bridge.py、walk_patch/patrol.py；Guide Robot: tools/g1_rviz_bridge.py、reuse/a2_application/a2_application/patrol_record.py。重新实现只读诊断、保守Marker绘图、结果回报及JSONL记录，不复制原速度转发、仿真时钟、步态、PD参数、模型或地图。修改基于已上传G1_Digital_Twin.zip、V1.1修复脚本、原A源码ZIP和安全补丁。API原样保留。

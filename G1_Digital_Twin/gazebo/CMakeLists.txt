@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(g1_twin_mirror)
+find_package(gazebo REQUIRED)
+add_library(g1_twin_mirror SHARED mirror.cc)
+target_include_directories(g1_twin_mirror PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(g1_twin_mirror PRIVATE ${GAZEBO_LIBRARIES})
+target_compile_options(g1_twin_mirror PRIVATE -std=c++17)

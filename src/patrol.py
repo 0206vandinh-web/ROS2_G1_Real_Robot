@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-import argparse,math,time,yaml,os,signal
+import argparse,math,time,yaml,os,signal,sys
+from pathlib import Path
 from rclpy.signals import SignalHandlerOptions
 from std_srvs.srv import SetBool
 import rclpy
@@ -20,6 +21,18 @@ def main():
  if not points or any(len(v)!=3 or not all(math.isfinite(float(x)) for x in v) for v in points):raise SystemExit('Need actual map waypoints [x,y,yaw]')
  rclpy.init(signal_handler_options=SignalHandlerOptions.NO);n=Node('g1_real_patrol');client=ActionClient(n,NavigateToPose,'/navigate_to_pose');last={};handle=None;pending=None
  signal.signal(signal.SIGTERM,signal.default_int_handler)
+ progress=None; completed=0
+ if os.environ.get('G1_PATROL_PROGRESS')=='1':
+  try:
+   sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'G1_Digital_Twin'))
+   from patrol_progress import PatrolProgress
+   progress=PatrolProgress(n,real=(os.environ.get('ROS_DOMAIN_ID')=='0' and bool(os.environ.get('G1_REAL_NIC'))))
+  except Exception as e:print('Progress telemetry unavailable:',e,flush=True)
+ def report(status):
+  if progress:
+   try:progress.update(points,completed,status)
+   except Exception as e:print('Progress telemetry failed:',e,flush=True)
+ report('RUNNING')
  disarm_client=n.create_client(SetBool,'/g1/enable_motion') if os.environ.get('G1_REAL_NIC') else None
  def request_disarm():
   if disarm_client is None:return True
@@ -53,11 +66,12 @@ def main():
     rclpy.spin_once(n,timeout_sec=.1)
     if not ready() or time.monotonic()>deadline:raise RuntimeError('Sensor/TF timeout or goal timeout')
    if r.result().status!=GoalStatus.STATUS_SUCCEEDED:raise RuntimeError('Goal failed')
-   handle=None;print(f'ARRIVED {i}/{len(points)}',flush=True)
-  if not request_disarm():return 1
+   completed=i;report('RUNNING');handle=None;print(f'ARRIVED {i}/{len(points)}',flush=True)
+  if not request_disarm():report('DISARM_UNCONFIRMED');return 1
+  report('DONE')
   print('PASS: route complete');return 0
  except (KeyboardInterrupt,Exception) as e:
-  print('STOP:',e,flush=True);request_disarm()
+  print('STOP:',e,flush=True);report('FAILED_OR_CANCELLED');request_disarm()
   try:
    if pending is not None and rclpy.ok():
     rclpy.spin_until_future_complete(n,pending,timeout_sec=3.)

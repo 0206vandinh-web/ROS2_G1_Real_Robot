@@ -1,0 +1,11 @@
+test_atomic (test_common.Tests.test_atomic) ... ok
+test_demo (test_common.Tests.test_demo) ... ok
+test_fk (test_common.Tests.test_fk) ... ok
+test_map (test_common.Tests.test_map) ... ok
+test_route (test_common.Tests.test_route) ... ok
+test_world (test_common.Tests.test_world) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.031s
+
+OK
