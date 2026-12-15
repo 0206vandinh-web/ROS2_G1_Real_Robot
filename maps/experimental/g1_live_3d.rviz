@@ -1,0 +1,176 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Ground
+    Enabled: true
+    Cell Size: 1
+    Plane Cell Count: 20
+    Value: true
+    Color: 100; 100; 100
+    Alpha: 0.5
+    Reference Frame: <Fixed Frame>
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Show Names: false
+    Show Axes: true
+    Value: true
+    Show Arrows: false
+    Marker Scale: 0.15
+  - Class: rviz_default_plugins/RobotModel
+    Name: G1 real joints
+    Enabled: true
+    Description Source: Topic
+    Description Topic:
+      Value: /g1_viz/robot_description
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+    Value: true
+    Alpha: 1.0
+    Visual Enabled: true
+    Collision Enabled: false
+  - Class: rviz_default_plugins/Odometry
+    Name: Real pose
+    Enabled: true
+    Topic:
+      Value: /g1_viz/odom
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Keep: 1
+    Shape:
+      Value: Arrow
+      Color: 255; 50; 50
+      Shaft Length: 0.25
+      Shaft Radius: 0.025
+      Head Length: 0.12
+      Head Radius: 0.06
+    Value: true
+    Covariance:
+      Value: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: MID360
+    Enabled: true
+    Topic:
+      Value: /g1_viz/cloud
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Style: Points
+    Size (Pixels): 2
+    Color Transformer: FlatColor
+    Color: 30; 220; 110
+    Decay Time: 0.5
+    Value: true
+    Alpha: 0.8
+  - Class: rviz_default_plugins/LaserScan
+    Name: Scan (preview unless calibrated)
+    Enabled: true
+    Topic:
+      Value: /g1_viz/scan
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Style: Points
+    Size (Pixels): 4
+    Color Transformer: FlatColor
+    Color: 255; 60; 60
+    Value: true
+    Decay Time: 0
+    Alpha: 1
+  - Class: rviz_default_plugins/Path
+    Name: Real odometry path
+    Enabled: true
+    Topic:
+      Value: /g1_viz/path
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Color: 255; 220; 0
+    Value: true
+    Line Style: Billboards
+    Line Width: 0.025
+    Buffer Length: 1
+    Alpha: 1
+  - Class: rviz_default_plugins/Marker
+    Name: Live pose / speed / IMU text
+    Enabled: true
+    Topic:
+      Value: /g1_viz/status
+      Reliability Policy: Reliable
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Value: true
+  - Class: rviz_default_plugins/Map
+    Name: SLAM Toolbox map
+    Enabled: false
+    Topic:
+      Value: /g1_viz/map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 5
+    Value: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Vendor SLAM cloud
+    Enabled: false
+    Topic:
+      Value: /unitree/slam_mapping/points
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Depth: 5
+    Style: Points
+    Value: false
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Historical 3D Map
+    Enabled: true
+    Value: true
+    Topic:
+      Value: /g1_viz/history_cloud_map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
+    Style: Points
+    Size (Pixels): 1
+    Alpha: 0.4
+    Decay Time: 0
+    Position Transformer: XYZ
+    Color Transformer: FlatColor
+    Color: 100; 160; 180
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 25; 25; 25
+    Frame Rate: 30
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Live G1 3D View
+      Distance: 10.0
+      Pitch: 0.65
+      Yaw: 0.8
+      Target Frame: <Fixed Frame>
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.7

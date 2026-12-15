@@ -1,0 +1,21 @@
+<CycloneDDS>
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface address="192.168.123.99" />
+      </Interfaces>
+      <AllowMulticast>spdp</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <Peers>
+        <Peer Address="192.168.123.161" />
+        <Peer Address="192.168.123.164" />
+      </Peers>
+    <MaxAutoParticipantIndex>19</MaxAutoParticipantIndex></Discovery>
+    <Tracing>
+      <Verbosity>config</Verbosity>
+      <OutputFile>/tmp/g1_dds_real_${CYCLONEDDS_PID}.log</OutputFile>
+    </Tracing>
+  </Domain>
+</CycloneDDS>
